@@ -1,0 +1,55 @@
+  {% load static %}
+  <aside style="position: fixed;" class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="#" class="brand-link">
+      <img src={% static 'dist/img/logo.png' %}>
+      <span class="brand-text font-weight-light">إقرأ</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel (optional) -->
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+          <li class="nav-item">
+            <a href="#bookform" data-toggle="collapse">
+              <i class="nav-icon fas fa-th"></i>
+              <span>
+                إضافة كتاب
+              </span>
+            </a>
+          </li>
+          <li class="nav-item has-treeview mt-2">
+            <a href="#" class="nav-link flex">
+              <i class="fas fa-angle-left right"></i>
+              &nbsp;
+              <i class="nav-icon fas fa-copy"></i>
+              <span>
+                إضافة قسم
+              </span>
+            </a>
+            <ul class="nav nav-treeview">
+              <form id="cat" method="POST">
+                  {% csrf_token %}
+                  {{catForm}}
+                  <button type="submit" class="btn btn-success mt-1">save</button>
+                  <a href="{% url 'index' %}" id="backcat" class="btn btn-primary mt-1">back</a>
+              </form>  
+                {% for category in categories %}
+                  <li style="cursor: pointer;" class="nav-item">
+                    <a id="" class="nav-link">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>{{category.name}}</p>
+                    </a>
+                  </li>
+                {% endfor %}
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>
